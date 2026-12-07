@@ -17,13 +17,12 @@ public class Order {
     }
     //ii. Methode zum Berechnen des Gesamtpreises
     public int FullPrice(){
-        int endPrice = 0;
-
-
-
-        return endPrice;
+        return product.getPrice() * quantity;
     }
 //iii. Methoden zur Statusänderung
+    public void changeStatus(Status status){
+
+    }
 
 
 }

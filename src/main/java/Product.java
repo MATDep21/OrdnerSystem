@@ -11,9 +11,17 @@ public class Product {
     this.stockQuantity = stockQuantity;
     }
     public void reduceStock(int amount){
-        if(stockQuantity <= 0){
+        if(stockQuantity-amount <= 0){
             throw new OutOfStockException("Nicht genug Bestand");
+        }else{
+            stockQuantity = stockQuantity - amount;
         }
+    }
+    public int getPrice(){
+        return price;
+    }
+    public int getStockQuantity(){
+        return stockQuantity;
     }
 }
 
