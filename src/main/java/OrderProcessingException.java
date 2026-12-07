@@ -1,7 +1,5 @@
-package PACKAGE_NAME;
-
 public class OrderProcessingException extends RuntimeException {
-  public OrderProcessingException(String message) {
-    super(message);
-  }
+    public OrderProcessingException(String message) {
+        super(message);
+    }
 }
