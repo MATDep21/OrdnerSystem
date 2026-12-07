@@ -19,9 +19,13 @@ public class Order {
     public int FullPrice(){
         return product.getPrice() * quantity;
     }
-//iii. Methoden zur Statusänderung
-    public void changeStatus(Status status){
-
+    // Methoden zur Statusänderung aka dem enum
+    public void changeStatus(Status status1){
+       if(status != status1){
+           status = status1;
+       }else {
+           System.out.println("Der übergebene Status ist schon aktiv!");
+       }
     }
 
 
