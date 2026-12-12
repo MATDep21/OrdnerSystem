@@ -14,6 +14,7 @@ public class OrderProcessorTest {
             throw new RuntimeException(e);
         }
         assertEquals(Order.Status.COMPLETED,order1.getStatus());
+        assertEquals(455, order1.getProduct().getStockQuantity());
     }
     @Test
     void TestMultiAuftragsverarbeitung() throws InterruptedException {
@@ -35,8 +36,11 @@ public class OrderProcessorTest {
             throw new RuntimeException(e);
         }
         assertEquals(Order.Status.COMPLETED,order1.getStatus());
+        assertEquals(455, order1.getProduct().getStockQuantity());
         assertEquals(Order.Status.COMPLETED,order2.getStatus());
+        assertEquals(270, order2.getProduct().getStockQuantity());
         assertEquals(Order.Status.COMPLETED,order3.getStatus());
+        assertEquals(185, order3.getProduct().getStockQuantity());
     }
     @Test
     void TestReduceStock() throws InterruptedException {
@@ -50,7 +54,7 @@ public class OrderProcessorTest {
             throw new RuntimeException(e);
         }
         assertEquals(Order.Status.FAILED, order1.getStatus());
-        //assertThrows(OutOfStockException.class ,);
+        //assertThrows(OutOfStockException.class,);
     }
 }
 

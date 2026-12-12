@@ -11,11 +11,10 @@ public class Order {
         this.quantity = quantity;
         this.status = status;
     }
-    //ii. Methode zum Berechnen des Gesamtpreises
+
     public int FullPrice(){
         return product.getPrice() * quantity;
     }
-    // Methoden zur Statusänderung aka dem enum
     public void changeStatus(Status status1){
        if(status != status1){
            status = status1;
@@ -23,7 +22,6 @@ public class Order {
            System.out.println("Der übergebene Status ist schon aktiv!");
        }
     }
-
     public Product getProduct() {
         return product;
     }
