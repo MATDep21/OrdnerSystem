@@ -23,6 +23,7 @@ public class Product {
     public int getStockQuantity(){
         return stockQuantity;
     }
+    public String getName() {
+        return name;
+    }
 }
-
-// reduceStock(int amount) die eine OutOfStockException wirft, wenn nicht genug Lagerbestand

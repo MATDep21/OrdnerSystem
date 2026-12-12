@@ -1,7 +1,3 @@
-
-
-
-
 public class Order {
     private int orderid;
     private Product product;
@@ -28,6 +24,14 @@ public class Order {
        }
     }
 
-
+    public Product getProduct() {
+        return product;
+    }
+    public int getQuantity() {
+        return quantity;
+    }
+    public Status getStatus() {
+        return status;
+    }
 }
 
