@@ -4,17 +4,18 @@ public class OrderProcessor extends Thread{
         this.order = o;
     }
     @Override
-    public void run() {
+   public void run() throws OrderProcessingException{
         try {
-
-            order.changeStatus(Order.Status.PROCESSING);
+            int amount = order.getQuantity();
+            order.changeStatus(Status.PROCESSING);
             Thread.sleep(2000);
-            order.getProduct().reduceStock(order.getQuantity());
-            order.changeStatus(Order.Status.COMPLETED);
-        }catch (Exception e){
-            order.changeStatus(Order.Status.FAILED);
+            order.getProduct().reduceStock(amount);
+            order.changeStatus(Status.COMPLETED);
+        }
+        catch (Exception e){
+            order.changeStatus(Status.FAILED);
             System.out.println("Status: " + order.getStatus() + ", Error: " + e.getMessage());
-            throw new OrderProcessingException("Process experienced an error!");
+            throw new OrderProcessingException("Process experienced an Error: " + e.getMessage());
         }
     }
 }
