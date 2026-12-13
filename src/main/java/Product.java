@@ -12,7 +12,7 @@ public class Product {
     }
     public synchronized void reduceStock(int amount){
         if(stockQuantity-amount <= 0){
-            throw new OutOfStockException("Nicht genug Bestand");
+            throw new OutOfStockException("Not enought in stock!");
         }else{
             stockQuantity = stockQuantity - amount;
         }
