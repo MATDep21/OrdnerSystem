@@ -19,10 +19,9 @@ public class OrderProcessorTest {
     @Test
     void TestMultiAuftragsverarbeitung() throws InterruptedException {
         Product Stift = new Product(1,"Stift", 5, 500);
-        Product SSD = new Product(2,"SSD",89,300);
         Product Laptop = new Product(3,"Laptop", 399, 200);
         Order order1 = new Order(1, Stift, 45, Order.Status.NEW);
-        Order order2 = new Order(2, SSD, 30, Order.Status.NEW);
+        Order order2 = new Order(2, Stift, 30, Order.Status.NEW);
         Order order3 = new Order(3, Laptop, 15, Order.Status.NEW);
         OrderProcessor OrderProcessor1 = new OrderProcessor(order1);
         OrderProcessor OrderProcessor2 = new OrderProcessor(order2);
@@ -36,10 +35,9 @@ public class OrderProcessorTest {
             throw new RuntimeException(e);
         }
         assertEquals(Order.Status.COMPLETED,order1.getStatus());
-        assertEquals(455, order1.getProduct().getStockQuantity());
         assertEquals(Order.Status.COMPLETED,order2.getStatus());
-        assertEquals(270, order2.getProduct().getStockQuantity());
         assertEquals(Order.Status.COMPLETED,order3.getStatus());
+        assertEquals(425, order1.getProduct().getStockQuantity());
         assertEquals(185, order3.getProduct().getStockQuantity());
     }
     @Test
