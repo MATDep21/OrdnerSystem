@@ -1,7 +1,6 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 public class ProductTest {
-
     @Test
     void ReduceStockTest(){
         Product Stift = new Product(1,"Stift", 5, 500);
@@ -13,8 +12,4 @@ public class ProductTest {
         Product SSD = new Product(2,"SSD",89,50);
         assertThrows(OutOfStockException.class,() -> SSD.reduceStock(75));
     }
-
-
-
-
 }

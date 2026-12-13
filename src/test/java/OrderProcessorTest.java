@@ -4,8 +4,8 @@ public class OrderProcessorTest {
 
     @Test
     void TestAuftragsverarbeitung() throws InterruptedException {
-        Product Stift = new Product(1,"Stift", 5, 500);
-        Order order1 = new Order(1, Stift, 45, Order.Status.NEW);
+        Product Stift = new Product(1,"Stift", 3.99, 500);
+        Order order1 = new Order(1, Stift, 45);
         OrderProcessor OrderProcessor1 = new OrderProcessor(order1);
         OrderProcessor1.start();
         try {
@@ -18,11 +18,11 @@ public class OrderProcessorTest {
     }
     @Test
     void TestMultiAuftragsverarbeitung() throws InterruptedException {
-        Product Stift = new Product(1,"Stift", 5, 500);
-        Product Laptop = new Product(3,"Laptop", 399, 200);
-        Order order1 = new Order(1, Stift, 45, Order.Status.NEW);
-        Order order2 = new Order(2, Stift, 30, Order.Status.NEW);
-        Order order3 = new Order(3, Laptop, 15, Order.Status.NEW);
+        Product Stift = new Product(1,"Stift", 3.99, 500);
+        Product Laptop = new Product(3,"Laptop", 299.99, 200);
+        Order order1 = new Order(1, Stift, 45);
+        Order order2 = new Order(2, Stift, 30);
+        Order order3 = new Order(3, Laptop, 15);
         OrderProcessor OrderProcessor1 = new OrderProcessor(order1);
         OrderProcessor OrderProcessor2 = new OrderProcessor(order2);
         OrderProcessor OrderProcessor3 = new OrderProcessor(order3);
@@ -42,15 +42,11 @@ public class OrderProcessorTest {
     }
     @Test
     void TestReduceStock() throws InterruptedException {
-        Product Stift = new Product(1,"Stift", 5, 30);
-        Order order1 = new Order(1, Stift, 31, Order.Status.NEW);
+        Product Stift = new Product(1,"Stift", 3.99, 30);
+        Order order1 = new Order(1, Stift, 31);
         OrderProcessor OrderProcessor1 = new OrderProcessor(order1);
         OrderProcessor1.start();
-        try {
-            Thread.sleep(2010);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        OrderProcessor1.join();
         assertEquals(Order.Status.FAILED, order1.getStatus());
         //assertThrows(OutOfStockException.class,);
     }

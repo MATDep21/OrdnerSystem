@@ -3,16 +3,15 @@ public class Order {
     private Product product;
     private int quantity;
     public enum Status {NEW, PROCESSING, COMPLETED, FAILED};
-    private Status status;
+    private Status status = Status.NEW;
 
-    public Order(int orderid, Product product, int quantity, Status status) {
+    public Order(int orderid, Product product, int quantity) {
         this.orderid = orderid;
         this.product = product;
         this.quantity = quantity;
-        this.status = status;
     }
 
-    public int FullPrice(){
+    public double FullPrice(){
         return product.getPrice() * quantity;
     }
     public void changeStatus(Status status1){
@@ -31,5 +30,6 @@ public class Order {
     public Status getStatus() {
         return status;
     }
+    public int getId(){return orderid;}
 }
 

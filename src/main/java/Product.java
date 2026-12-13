@@ -1,10 +1,10 @@
 public class Product {
     private int id;
     private String name;
-    private int price;
+    private double price;
     private int stockQuantity;
 
-    public Product(int id, String name, int price, int stockQuantity){
+    public Product(int id, String name, double price, int stockQuantity){
     this.id = id;
     this.name = name;
     this.price = price;
@@ -17,7 +17,7 @@ public class Product {
             stockQuantity = stockQuantity - amount;
         }
     }
-    public int getPrice(){
+    public double getPrice(){
         return price;
     }
     public int getStockQuantity(){
