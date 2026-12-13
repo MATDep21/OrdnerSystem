@@ -51,8 +51,3 @@ public class OrderProcessorTest {
         //assertThrows(OutOfStockException.class,);
     }
 }
-
-/*
-Wenn die Exceptions geworfen werden, dann brechen die tests ab. bzw nur der eine thread.
-das warten ist dafür da, das der Thread durch arbeiten kann und den status ändern kann
- */

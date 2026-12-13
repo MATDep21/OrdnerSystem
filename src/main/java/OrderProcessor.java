@@ -12,9 +12,9 @@ public class OrderProcessor extends Thread{
             order.getProduct().reduceStock(order.getQuantity());
             order.changeStatus(Order.Status.COMPLETED);
         }catch (Exception e){
-                order.changeStatus(Order.Status.FAILED);
-                System.out.println("Status: " + order.getStatus() + ", Error: " + e.getMessage());
-                throw new OrderProcessingException("Process experienced an error!");
-            }
+            order.changeStatus(Order.Status.FAILED);
+            System.out.println("Status: " + order.getStatus() + ", Error: " + e.getMessage());
+            throw new OrderProcessingException("Process experienced an error!");
+        }
     }
 }
