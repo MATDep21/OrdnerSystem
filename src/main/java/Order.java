@@ -14,12 +14,13 @@ public class Order {
     public double FullPrice(){
         return product.getPrice() * quantity;
     }
-    public void changeStatus(Status status1){
-       if(status != status1){
-           status = status1;
-       }else {
-           System.out.println("Der übergebene Status ist schon aktiv!");
-       }
+    public void changeStatus(Status s){
+        if(s == null){
+            throw new IllegalArgumentException("Status is not valid!");
+        }
+        else{
+            status = s;
+        }
     }
     public Product getProduct() {
         return product;
