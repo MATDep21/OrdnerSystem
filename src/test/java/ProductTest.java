@@ -1,15 +1,24 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 public class ProductTest {
-    @Test
-    void ReduceStockTest(){
-        Product Stift = new Product(1,"Stift", 5, 500);
-        Stift.reduceStock(50);
-        assertEquals(450, Stift.getStockQuantity());
+
+    Product product;
+
+    @BeforeEach
+    void reset(){
+        product = new Product(2,"SSD",89,500);
     }
     @Test
-    void OutOfStockExceptionTest(){
-        Product SSD = new Product(2,"SSD",89,50);
-        assertThrows(OutOfStockException.class,() -> SSD.reduceStock(75));
+    void testReduceStock(){
+        System.out.println(product.getStockQuantity());
+        product.reduceStock(50);
+        System.out.println(product.getStockQuantity());
+        assertEquals(450, product.getStockQuantity());
+    }
+    @Test
+    void testOutOfStockException(){
+        Exception e = assertThrows(OutOfStockException.class,() -> product.reduceStock(1000));
+        System.out.println(e.getMessage());
     }
 }
