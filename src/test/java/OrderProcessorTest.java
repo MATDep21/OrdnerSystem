@@ -39,15 +39,17 @@ public class OrderProcessorTest{
 
     @Test
     void testMultipleThreads() throws InterruptedException {
-        op1.start(); op1.join();
-        op2.start(); op2.join();
-        op3.start(); op3.join();
+        op1.start(); op2.start(); op3.start();
+        op1.join(); op2.join(); op3.join();
+
         System.out.println("op1: " + order1.getStatus());
         System.out.println("op2: " + order2.getStatus());
         System.out.println("op3: " + order3.getStatus());
+
         assertEquals(Order.Status.COMPLETED,order1.getStatus());
         assertEquals(Order.Status.COMPLETED,order2.getStatus());
         assertEquals(Order.Status.COMPLETED,order3.getStatus());
+
         int sum = 5000 - order1.getQuantity() - order2.getQuantity() - order3.getQuantity();
         assertEquals(sum,wasser.getStockQuantity());
     }

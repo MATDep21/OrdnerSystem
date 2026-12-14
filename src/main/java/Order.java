@@ -11,7 +11,7 @@ public class Order {
         this.quantity = quantity;
     }
 
-    public double FullPrice(){
+    public double getTotalPrice(){
         return product.getPrice() * quantity;
     }
     public void changeStatus(Status s){

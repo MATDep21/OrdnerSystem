@@ -1,9 +1,10 @@
 public class OrderProcessor extends Thread{
     private Order order;
+
     OrderProcessor(Order o){
         this.order = o;
     }
-    @Override
+
    public void run() throws OrderProcessingException{
         try {
             int amount = order.getQuantity();

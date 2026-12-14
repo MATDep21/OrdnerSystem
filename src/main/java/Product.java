@@ -11,7 +11,7 @@ public class Product {
     this.stockQuantity = stockQuantity;
     }
     public synchronized void reduceStock(int amount){
-        if(stockQuantity-amount <= 0){
+        if(stockQuantity < amount){
             throw new OutOfStockException("Not enought in stock!");
         }else{
             stockQuantity = stockQuantity - amount;
