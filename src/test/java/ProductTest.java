@@ -1,21 +1,42 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-public class ProductTest {
 
+/**
+ * @author
+ * @author
+ * @version 1.0
+ * Testet die Methoden und Exception der Klasse {@link Product}
+ */
+public class ProductTest {
     Product product;
 
+    /**
+     *Initialisiert das {@link Product} vor jedem Test
+     */
     @BeforeEach
     void reset(){
         product = new Product(2,"SSD",89,500);
     }
+
+    /**
+     * Testet, ob die Methode den gewollten Bestand reduziert
+     */
     @Test
     void testReduceStock(){
         System.out.println(product.getStockQuantity());
         product.reduceStock(50);
         System.out.println(product.getStockQuantity());
         assertEquals(450, product.getStockQuantity());
+        product.reduceStock(450);
+        System.out.println(product.getStockQuantity());
+        assertEquals(0,product.getStockQuantity());
     }
+
+    /**
+     * Testet ob die folgende Exception geworfen wird
+     * @throws OutOfStockException
+     */
     @Test
     void testOutOfStockException(){
         Exception e = assertThrows(OutOfStockException.class,() -> product.reduceStock(1000));

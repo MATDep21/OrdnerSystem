@@ -1,4 +1,15 @@
+/**
+ * @author
+ * @author
+ * @version 1.0
+ *Exception die geworfen werden soll, wenn ein Fehler in der Verarbeitung auftritt.
+ */
 public class OrderProcessingException extends RuntimeException {
+
+    /**
+     *Erstellt eine OrderProcessingException
+     * @param message auszugebende Nachricht
+     */
     public OrderProcessingException(String message) {
         super(message);
     }

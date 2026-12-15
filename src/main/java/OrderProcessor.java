@@ -1,10 +1,25 @@
+/**
+ * @author
+ * @author
+ * @version 1.0
+ * OrderProcessor Klasse dient zur Verarbeitung der Bestellungen
+ * und definiert die benötigte run()-Methode
+ */
 public class OrderProcessor extends Thread{
     private Order order;
 
-    OrderProcessor(Order o){
+    /**
+     *Erstellt ein Objekt der Klasse OrderProcessor
+     * @param o Objekt der Klasse {@link Order}
+     */
+    public OrderProcessor(Order o){
         this.order = o;
     }
 
+    /**
+     *Verarbeitet die Bestellung
+     * @throws OrderProcessingException wird ausgelöst falls eine Exception geworfen wird
+     */
    public void run() throws OrderProcessingException{
         try {
             int amount = order.getQuantity();

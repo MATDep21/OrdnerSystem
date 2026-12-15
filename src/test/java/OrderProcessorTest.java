@@ -1,8 +1,14 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * @author
+ * @author
+ * @version 1.0
+ * die Klasse testet den Ablauf des OrderProcessors
+ * und die damit verbundene Exception und Threads
+ */
 public class OrderProcessorTest{
 
     Product wasser;
@@ -15,6 +21,12 @@ public class OrderProcessorTest{
     OrderProcessor op3;
     OrderProcessor op4;
 
+    /**
+     * Intitialisiert nötige Objekte vor jedem Test
+     * {@link Product}
+     * {@link Order}
+     * {@link OrderProcessor}
+     */
     @BeforeEach
     void reset(){
         wasser = new Product(820,"Wasser",2.35,5000);
@@ -28,6 +40,9 @@ public class OrderProcessorTest{
         op4 = new OrderProcessor(order4);
     }
 
+    /**
+     * Testet die {@link OrderProcessor} Methode run()
+     */
     @Test
     void testProcessOrder(){
        System.out.println(wasser.getStockQuantity() + " " + order1.getStatus());
@@ -37,6 +52,10 @@ public class OrderProcessorTest{
        assertEquals(2700,wasser.getStockQuantity());
     }
 
+    /**
+     * Testet die Verarbeitung mehrere Threads/Bestellungen
+     * @throws InterruptedException
+     */
     @Test
     void testMultipleThreads() throws InterruptedException {
         op1.start(); op2.start(); op3.start();
@@ -54,8 +73,13 @@ public class OrderProcessorTest{
         assertEquals(sum,wasser.getStockQuantity());
     }
 
+    /**
+     * Testet ob die {@link OrderProcessingException} Exception geworfen wird
+     */
     @Test
-    void testException(){
+    void testOrderProcessingException(){
         assertThrows(OrderProcessingException.class, () -> op4.run());
+        assertEquals(Order.Status.FAILED, order4.getStatus());
+        assertEquals(5000, wasser.getStockQuantity());
     }
 }
