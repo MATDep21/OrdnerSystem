@@ -24,6 +24,7 @@ public class ProductTest {
      */
     @Test
     void testReduceStock(){
+        System.out.println("testReduceStock():");
         System.out.println(product.getStockQuantity());
         product.reduceStock(50);
         System.out.println(product.getStockQuantity());
@@ -34,12 +35,12 @@ public class ProductTest {
     }
 
     /**
-     * Testet ob die folgende Exception geworfen wird
-     * @throws OutOfStockException
+     * Testet ob die {@link OutOfStockException} geworfen wird
      */
     @Test
     void testOutOfStockException(){
+        System.out.println("testOutOfStockException():" + "\n" + product.getStockQuantity());
         Exception e = assertThrows(OutOfStockException.class,() -> product.reduceStock(1000));
-        System.out.println(e.getMessage());
+        System.out.println(e.toString() + "\n" + product.getStockQuantity());
     }
 }

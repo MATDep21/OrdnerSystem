@@ -13,13 +13,17 @@ public class Product {
     private int stockQuantity;
 
     /**
-     * Erstellt ein Objekt der Klasse mit den folgenden Attributen:
+     * Erstellt ein Objekt der Klasse Product mit den folgenden Attributen:
      * @param id ID des Produktes
      * @param name Name des Produktes
      * @param price Preis des Produktes
      * @param stockQuantity Lagerbestand des Produktes
+     * @throws IllegalArgumentException wird geworfen, wenn Attribute negativ oder Null sind.
      */
-    public Product(int id, String name, double price, int stockQuantity){
+    public Product(int id, String name, double price, int stockQuantity) throws IllegalArgumentException{
+        if(id <= 0 || name.isBlank() || name == null || price < 0 || stockQuantity < 0){
+            throw new IllegalArgumentException("Values can't be negative or Null!");
+        }
     this.id = id;
     this.name = name;
     this.price = price;
@@ -27,15 +31,19 @@ public class Product {
     }
 
     /**
-     *  Reduziert den Bestand des Produktes/Objekts
+     * Reduziert den Bestand des Produktes/Objekts
      * @param amount Zu reduzierender Bestand
+     * @throws OutOfStockException wird geworfen, wenn der zu reduzierende Menge größer ist als der existierende Bestand
+     * @throws IllegalArgumentException wird geworfen falls amount negativ ist
      */
-    public synchronized void reduceStock(int amount){
+    public synchronized void reduceStock(int amount)throws OutOfStockException, IllegalArgumentException{
+        if(amount<= 0){
+            throw new IllegalArgumentException("Negative Values are not allowed!");
+        }
         if(stockQuantity < amount){
             throw new OutOfStockException("Not enough in stock!");
-        }else{
-            stockQuantity = stockQuantity - amount;
         }
+        stockQuantity = stockQuantity - amount;
     }
 
     /**

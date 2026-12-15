@@ -20,8 +20,12 @@ public class Order {
      * @param orderId Id der Bestellung
      * @param product bestelltes Produkt
      * @param quantity Bestellmenge
+     * @throws IllegalArgumentException wird geworfen, wenn Attribute negativ oder Null sind.
      */
-    public Order(int orderId, Product product, int quantity) {
+    public Order(int orderId, Product product, int quantity)throws IllegalArgumentException {
+        if(orderId <= 0 || product == null || quantity <= 0){
+            throw new IllegalArgumentException("Values can't be negative or Null!");
+        }
         this.orderId = orderId;
         this.product = product;
         this.quantity = quantity;

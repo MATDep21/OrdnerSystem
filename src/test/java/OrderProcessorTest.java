@@ -22,7 +22,7 @@ public class OrderProcessorTest{
     OrderProcessor op4;
 
     /**
-     * Intitialisiert nötige Objekte vor jedem Test
+     * Initialisiert nötige Objekte vor jedem Test
      * {@link Product}
      * {@link Order}
      * {@link OrderProcessor}
@@ -45,7 +45,7 @@ public class OrderProcessorTest{
      */
     @Test
     void testProcessOrder(){
-       System.out.println(wasser.getStockQuantity() + " " + order1.getStatus());
+       System.out.println("testProcessOrder():" + "\n"+ wasser.getStockQuantity() + " " + order1.getStatus());
        op1.run();
        System.out.println(wasser.getStockQuantity() + " " + order1.getStatus());
        assertEquals(Order.Status.COMPLETED,order1.getStatus());
@@ -53,14 +53,14 @@ public class OrderProcessorTest{
     }
 
     /**
-     * Testet die Verarbeitung mehrere Threads/Bestellungen
+     * Testet die Verarbeitung mehrerer Threads/Bestellungen
      * @throws InterruptedException
      */
     @Test
     void testMultipleThreads() throws InterruptedException {
         op1.start(); op2.start(); op3.start();
         op1.join(); op2.join(); op3.join();
-
+        System.out.println("testMultipleThreads():");
         System.out.println("op1: " + order1.getStatus());
         System.out.println("op2: " + order2.getStatus());
         System.out.println("op3: " + order3.getStatus());
@@ -74,11 +74,14 @@ public class OrderProcessorTest{
     }
 
     /**
-     * Testet ob die {@link OrderProcessingException} Exception geworfen wird
+     * Testet, ob die {@link OrderProcessingException} geworfen wird
      */
     @Test
     void testOrderProcessingException(){
-        assertThrows(OrderProcessingException.class, () -> op4.run());
+        System.out.println("testOrderProcessingException():");
+        System.out.println(wasser.getStockQuantity() + " " +  order4.getStatus());
+        Exception e = assertThrows(OrderProcessingException.class, () -> op4.run());
+        System.out.println(wasser.getStockQuantity() + " " +  order4.getStatus() + "\n" + e);
         assertEquals(Order.Status.FAILED, order4.getStatus());
         assertEquals(5000, wasser.getStockQuantity());
     }

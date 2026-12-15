@@ -9,7 +9,7 @@ public class OrderProcessor extends Thread{
     private Order order;
 
     /**
-     *Erstellt ein Objekt der Klasse OrderProcessor
+     * Erstellt ein Objekt der Klasse OrderProcessor
      * @param o Objekt der Klasse {@link Order}
      */
     public OrderProcessor(Order o){
@@ -17,8 +17,8 @@ public class OrderProcessor extends Thread{
     }
 
     /**
-     *Verarbeitet die Bestellung
-     * @throws OrderProcessingException wird ausgelöst falls eine Exception geworfen wird
+     * Verarbeitet die Bestellung
+     * @throws OrderProcessingException wird ausgelöst, falls eine Exception geworfen wird.
      */
    public void run() throws OrderProcessingException{
         try {
@@ -31,7 +31,7 @@ public class OrderProcessor extends Thread{
         catch (Exception e){
             order.changeStatus(Order.Status.FAILED);
             System.out.println("Status: " + order.getStatus() + ", Error: " + e.getMessage());
-            throw new OrderProcessingException("Process experienced an Error: " + e.getMessage());
+            throw new OrderProcessingException("Process experienced an Error: " + e.toString(),e);
         }
     }
 }
