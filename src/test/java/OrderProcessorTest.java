@@ -3,8 +3,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * @author
- * @author
+ * @author Mattis Pallokat
+ * @author Yacine Si-Mohammed
  * @version 1.0
  * die Klasse testet den Ablauf des OrderProcessors
  * und die damit verbundene Exception und Threads
@@ -44,8 +44,8 @@ public class OrderProcessorTest{
      * Testet die {@link OrderProcessor} Methode run()
      */
     @Test
-    void testProcessOrder(){
-       System.out.println("testProcessOrder():" + "\n"+ wasser.getStockQuantity() + " " + order1.getStatus());
+    void testOrderProcess(){
+       System.out.println("testOrderProcess():" + "\n"+ wasser.getStockQuantity() + " " + order1.getStatus());
        op1.run();
        System.out.println(wasser.getStockQuantity() + " " + order1.getStatus());
        assertEquals(Order.Status.COMPLETED,order1.getStatus());

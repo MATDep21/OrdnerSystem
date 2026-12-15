@@ -1,6 +1,6 @@
 /**
- * @author
- * @author
+ * @author Mattis Pallokat
+ * @author Yacine Si-Mohammed
  * @version 1.0
  * Klasse definiert die nötigen Attribute
  * und Methoden die ein Produkt benötigt.
@@ -21,7 +21,7 @@ public class Product {
      * @throws IllegalArgumentException wird geworfen, wenn Attribute negativ oder Null sind.
      */
     public Product(int id, String name, double price, int stockQuantity) throws IllegalArgumentException{
-        if(id <= 0 || name.isBlank() || name == null || price < 0 || stockQuantity < 0){
+        if(id <= 0 || name == null || price < 0 || stockQuantity < 0){
             throw new IllegalArgumentException("Values can't be negative or Null!");
         }
     this.id = id;

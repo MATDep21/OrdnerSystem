@@ -1,6 +1,6 @@
 /**
- * @author
- * @author
+ * @author Mattis Pallokat
+ * @author Yacine Si-Mohammed
  * @version 1.0
  * Exception, die geworfen wird, wenn Bestellmenge größer ist als der Lagerbestand
  */

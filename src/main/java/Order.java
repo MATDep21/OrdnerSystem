@@ -1,6 +1,6 @@
 /**
- * @author
- * @author
+ * @author Mattis Pallokat
+ * @author Yacine Si-Mohammed
  * @version 1.0
  * Klasse definiert die Attribute als auch Methoden die für eine Bestellung benötigt werden.
  */

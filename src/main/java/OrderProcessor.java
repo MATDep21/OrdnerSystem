@@ -1,6 +1,6 @@
 /**
- * @author
- * @author
+ * @author Mattis Pallokat
+ * @author Yacine Si-Mohammed
  * @version 1.0
  * OrderProcessor Klasse dient zur Verarbeitung der Bestellungen
  * und definiert die benötigte run()-Methode

@@ -1,8 +1,8 @@
 /**
- * @author
- * @author
+ * @author Mattis Pallokat
+ * @author Yacine Si-Mohammed
  * @version 1.0
- * Exception die geworfen werden soll, wenn ein Fehler in der Verarbeitung auftritt.
+ * Exception, die geworfen werden soll, wenn ein Fehler in der Verarbeitung auftritt.
  */
 public class OrderProcessingException extends RuntimeException {
 
