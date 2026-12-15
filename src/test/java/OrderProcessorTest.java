@@ -80,8 +80,10 @@ public class OrderProcessorTest{
     void testOrderProcessingException(){
         System.out.println("testOrderProcessingException():");
         System.out.println(wasser.getStockQuantity() + " " +  order4.getStatus());
+
         Exception e = assertThrows(OrderProcessingException.class, () -> op4.run());
         System.out.println(wasser.getStockQuantity() + " " +  order4.getStatus() + "\n" + e);
+
         assertEquals(Order.Status.FAILED, order4.getStatus());
         assertEquals(5000, wasser.getStockQuantity());
     }

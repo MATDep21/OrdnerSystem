@@ -38,7 +38,7 @@ public class Product {
      */
     public synchronized void reduceStock(int amount)throws OutOfStockException, IllegalArgumentException{
         if(amount<= 0){
-            throw new IllegalArgumentException("Negative Values are not allowed!");
+            throw new IllegalArgumentException("Negative Values or 0 are not allowed!");
         }
         if(stockQuantity < amount){
             throw new OutOfStockException("Not enough in stock!");
