@@ -32,9 +32,9 @@ public class Product {
 
     /**
      * Reduziert den Bestand des Produktes/Objekts
-     * @param amount Zu reduzierender Bestand
-     * @throws OutOfStockException wird geworfen, wenn der zu reduzierende Menge größer ist als der existierende Bestand
-     * @throws IllegalArgumentException wird geworfen falls amount negativ ist
+     * @param amount Zu reduzierender Menge
+     * @throws OutOfStockException wird geworfen, wenn die zu reduzierende Menge größer ist als der existierende Bestand
+     * @throws IllegalArgumentException wird geworfen falls amount kleiner gleich 0 ist
      */
     public synchronized void reduceStock(int amount)throws OutOfStockException, IllegalArgumentException{
         if(amount<= 0){

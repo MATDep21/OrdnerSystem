@@ -7,7 +7,7 @@
 public class OrderProcessingException extends RuntimeException {
 
     /**
-     * Erstellt eine OrderProcessingException
+     * Erstellt eine OrderProcessingException.
      * @param message auszugebende Nachricht
      */
     public OrderProcessingException(String message) {
@@ -15,7 +15,7 @@ public class OrderProcessingException extends RuntimeException {
     }
 
     /**
-     *
+     * Erstellt eine OrderProcessingException, die die Fehlerursache beinhaltet und weitergibt.
      * @param message auszugebende Nachricht
      * @param cause Grund für die Exception
      */

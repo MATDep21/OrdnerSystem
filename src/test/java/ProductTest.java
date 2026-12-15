@@ -12,7 +12,7 @@ public class ProductTest {
     Product product;
 
     /**
-     *Initialisiert das {@link Product} vor jedem Test
+     * Initialisiert das {@link Product} vor jedem Test
      */
     @BeforeEach
     void reset(){
