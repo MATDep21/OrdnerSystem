@@ -26,11 +26,16 @@ public class ProductTest {
     void testReduceStock(){
         System.out.println("testReduceStock():");
         System.out.println(product.getStockQuantity());
+
         product.reduceStock(50);
+
         System.out.println(product.getStockQuantity());
+
         assertEquals(450, product.getStockQuantity());
         product.reduceStock(450);
+
         System.out.println(product.getStockQuantity());
+
         assertEquals(0,product.getStockQuantity());
     }
 
